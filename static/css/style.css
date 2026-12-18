@@ -1,0 +1,70 @@
+:root{color-scheme:light;--bg:#f6f3ee;--card:#fffcf8;--nav:#493344;--text:#30282f;--muted:#756572;--accent:#a65f42;--border:#e6ddd5}html[data-theme=dark]{color-scheme:dark;--bg:#1d191e;--card:#29232b;--nav:#29232b;--text:#f1e9e2;--muted:#b6a8b3;--accent:#d99b77;--border:#514451}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif;display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}aside{background:var(--nav);color:#fff8f2;padding:32px 22px;display:flex;flex-direction:column}aside p,aside small{color:#dfcfd9;font-size:13px}aside small{margin-top:auto}.brand{font-size:23px;font-weight:700}nav{display:grid;gap:8px;margin:32px 0}nav a{color:inherit;text-decoration:none;padding:12px;border-radius:6px}nav a[aria-current]{background:#76566d}main{padding:36px;max-width:1500px;width:100%}header{display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--muted);font-size:12px}button{background:var(--card);color:var(--text);border:1px solid var(--border);padding:10px 14px;border-radius:6px;cursor:pointer}h1{font-size:clamp(26px,4vw,40px);letter-spacing:-.04em;margin-bottom:4px}h2{font-size:20px}.muted,article small{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:24px 0}article{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:22px;margin-bottom:16px}article strong{display:block;font-size:32px;color:var(--accent)}article small{display:block}a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}@media(max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){body{display:block}aside{padding:16px}nav{display:flex;flex-wrap:wrap;margin:8px 0}main{padding:20px}.cards{gap:10px}article{padding:14px}}
+
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:20px}label{display:block;font-size:14px;margin-bottom:6px}input{display:block;width:100%;min-width:0;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:10px;font:inherit}input:focus-visible{outline:2px solid var(--accent)}input[type=file]{margin-bottom:12px}.primary{background:#985338;color:white;border:0;font-weight:600}.danger{background:#a13737;color:white}.error{color:#a12727;font-size:14px}html[data-theme=dark] .error{color:#ffaaaa}a{color:var(--accent)}.notice{border-left:4px solid var(--accent);padding:12px;background:var(--card)}.table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--border);white-space:nowrap}th{white-space:normal;min-width:100px}main{min-width:0}@media(max-width:700px){.fields{grid-template-columns:1fr}.cards{grid-template-columns:1fr}}
+.period-form{display:grid;grid-template-columns:1fr 1fr auto;gap:16px;align-items:end}.cards strong{font-size:clamp(18px,2.1vw,28px);overflow-wrap:anywhere}.cards article{min-width:0}select{font:inherit;background:var(--bg);color:var(--text);border:1px solid var(--border);padding:10px;border-radius:6px;max-width:100%}.chart-scroll{overflow-x:auto}.chart-scroll svg{width:100%;min-width:680px;display:block}.chart-scroll text{fill:var(--muted);font-size:10px}.axis{stroke:var(--border);stroke-width:2}.trend{stroke:var(--accent);stroke-width:3;fill:none}.point{fill:var(--accent);stroke:var(--card);stroke-width:2}.point:focus{stroke:var(--text);stroke-width:3}.chart-panel[hidden]{display:none}@media(max-width:700px){.period-form{grid-template-columns:1fr}}
+
+/* Period inputs must not exceed their grid cells on narrow screens. */
+.period-form{grid-template-columns:repeat(2,minmax(0,1fr)) auto}
+.period-form>div{min-width:0}
+.period-form input{max-width:100%}
+@media(max-width:1050px){.period-form{grid-template-columns:minmax(0,1fr)}}
+.detail-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 12px}
+.detail-tabs[hidden],.detail-panel[hidden]{display:none}
+.detail-tabs button{font:inherit;font-weight:600;flex:0 1 auto}
+.detail-tabs button[aria-selected=true]{background:#76566d;color:#fff8f2;border-color:#76566d}
+.detail-panel{min-width:0}
+.detail-panel h2{margin-top:0}
+.detail-table th[scope=row],.detail-table th[scope=rowgroup]{white-space:nowrap;font-weight:600}
+.detail-table td{text-align:left;font-variant-numeric:tabular-nums}
+.detail-table .detail-missing{text-align:left;color:var(--muted)}
+.detail-table thead th{color:var(--muted)}
+.detail-table tbody[data-month]+tbody[data-month] tr:first-child>*{border-top:2px solid var(--border)}
+.detail-note{font-size:14px;margin:16px 0 0}
+.table-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.quick-periods{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.quick-periods a{border:1px solid var(--border);color:var(--text);padding:8px 12px}.quick-periods a[aria-current]{background:var(--nav);color:#fff8f2}.delta.up{color:#246b43}.delta.down{color:#a12727}html[data-theme=dark] .delta.up{color:#91d6a8}html[data-theme=dark] .delta.down{color:#ffaaaa}.formula{font-size:13px;margin-top:12px}.formula summary{cursor:pointer;color:var(--muted)}.compare-control{display:flex;align-items:center;gap:8px;margin-top:12px}.compare-control input{width:auto}.previous-trend{stroke:var(--muted);stroke-width:2;stroke-dasharray:7 5;fill:none}.previous-point{fill:var(--muted)}.previous-series[hidden]{display:none}.bar-plan{fill:var(--muted)}.bar-actual{fill:var(--accent)}
+
+.export-link{display:inline-block;padding:10px 14px;border:1px solid currentColor;border-radius:8px;font-weight:600;text-decoration:none}.export-link:hover{text-decoration:underline}.export-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+/* v0.9: responsive presentation and accessible scroll regions. */
+main, article, section, form, .fields>div, .period-form>div {min-width:0}
+main{padding:clamp(16px,3vw,36px)}
+header{flex-wrap:wrap} header span{overflow-wrap:anywhere}
+button,.export-link,.quick-periods a{font:inherit;min-height:44px;border-radius:8px;line-height:1.35}
+button,.export-link{padding:11px 16px}.primary{font-weight:600}
+input,select{min-height:44px}input[type=month]{width:100%;max-width:100%;min-width:0;appearance:auto}
+.period-form{grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:12px}
+.period-form button{white-space:normal}.quick-periods{margin:12px 0}.quick-periods a{text-decoration:none}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards article{display:flex;flex-direction:column;margin:0}.cards article>p{margin:0 0 10px;font-weight:600}.cards strong{font-variant-numeric:tabular-nums;font-size:clamp(20px,2.4vw,30px)}.formula{margin-top:auto;padding-top:12px}.formula p{margin-bottom:0}.delta{margin-top:8px}
+.table-scroll,.chart-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-color:var(--muted) var(--bg);border-radius:6px}
+.table-scroll{border:1px solid var(--border)}.table-scroll table{min-width:max-content}.table-scroll th{background:var(--bg)}.table-scroll td{font-variant-numeric:tabular-nums}.table-scroll tbody tr:hover{background:var(--bg)}
+.chart-scroll svg{min-width:760px}.chart-scroll text{font-size:11px}.gridline{stroke:var(--border);stroke-width:1}.axis{stroke:var(--muted);stroke-width:1.5}.previous-trend{stroke-width:2.5}
+.chart-scroll:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.notice{overflow-wrap:anywhere;border-radius:6px}.export-link{color:var(--text);background:var(--card);border-color:var(--border)}.export-link:hover{border-color:var(--accent)}
+@media(min-width:1450px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1100px){body{display:block}aside{padding:16px 20px}aside p{margin:4px 0}aside nav{display:flex;flex-wrap:wrap;margin:8px 0}aside small{margin-top:4px}}
+@media(max-width:640px){.period-form,.fields,.cards{grid-template-columns:minmax(0,1fr)}.period-form button{width:100%}article{padding:14px}aside nav a{padding:10px}header{gap:8px}.detail-tabs button{flex:1 1 140px}}
+
+/* v0.9_fix1: independent filter rows, compact sidebar and paired comparisons. */
+body{display:grid;grid-template-columns:clamp(170px,21vw,240px) minmax(0,1fr)}
+aside{padding:24px 16px}aside nav{display:grid;margin:24px 0}aside small{margin-top:auto}.mobile-nav>summary{display:none}
+.period-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:end}
+.period-form>div{min-width:0;padding:2px}
+.period-form input[type=month]{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;margin:0;padding:8px;}
+.period-form>button{grid-column:1/-1;justify-self:end;width:auto;max-width:100%}
+.comparison-table{min-width:0!important;table-layout:fixed}.comparison-table th,.comparison-table td{min-width:0;white-space:normal;overflow-wrap:anywhere;vertical-align:middle}.comparison-table td small,.comparison-table td span{display:block}.comparison-table td span{font-weight:600}.comparison-table td:last-child{text-align:left}.comparison-table .previous-series[hidden]{display:none}.chart-scroll .current-month{fill:var(--accent)}
+@media(max-width:850px){.period-form{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{display:block}aside{padding:16px}.mobile-nav>summary{display:list-item;cursor:pointer}aside nav{margin:8px 0}aside small{margin-top:8px}.period-form>button{width:100%}}
+.chart-panel .chart-scroll svg{min-width:1050px}
+
+/* v0.9_fix2: constrain native month controls, including WebKit. */
+.fields>div,.period-form>div{min-width:0;max-width:100%;overflow:visible}
+input[type=month],.period-form input[type=month]{-webkit-appearance:none;appearance:none;display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;margin:0;padding:8px;min-height:44px;text-align:left}
+input[type=month]::-webkit-date-and-time-value{min-width:0;margin:0;text-align:left}
+input[type=month]::-webkit-datetime-edit{min-width:0;padding:0}
+input[type=month]::-webkit-datetime-edit-fields-wrapper{padding:0}
+
+/* v1.0.1: custom month picker, shared across all forms. */
+.month-picker{position:relative;min-width:0;max-width:100%}.month-line{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px;align-items:center}.month-line input{width:100%;margin:0}.month-picker .month-toggle{width:44px;padding:0;font-size:23px}.month-hint{display:block;color:var(--muted);font-size:12px;margin-top:4px}.month-panel{position:absolute;top:100%;left:0;z-index:20;width: min(320px,100%);min-width:0;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px;box-shadow:0 8px 24px #0003}.month-panel[hidden]{display:none}.month-year{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;margin-bottom:8px}.month-year input{text-align:center}.month-picker .month-panel button{width:100%;min-width:0;padding:6px;font-size:14px}.month-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.month-grid button[aria-pressed=true]{background:var(--accent);color:var(--bg);font-weight:700}.month-panel button:disabled{opacity:.45;cursor:default}
+
+/* v1.0.2 */
+.chart-scroll .month-axis-label{font-size:8px}.export-actions{display:flex;flex-wrap:wrap;gap:8px}

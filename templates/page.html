@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}
+<p class="muted">Управление данными · этап разработки 4</p>
+{% if page == 'dashboard' %}<section class="cards">{% for name in ['Выручка','Операционная прибыль','Рентабельность продаж','Средний чек'] %}<article><p>{{ name }}</p><strong>—</strong><small>Расчёты ещё не подключены</small></article>{% endfor %}</section>{% endif %}
+<article><h2>Хранилище SQLite</h2><p>Сохранённых записей: {{ count }}</p><p>{% if count == 0 %}Нет данных.{% endif %} {% if page == 'data' %}Формы ввода и импорт будут добавлены на следующем этапе.{% elif page == 'detail' %}Месячная таблица будет добавлена позднее.{% else %}Графики и фильтры будут добавлены после реализации расчётов.{% endif %}</p></article>
+{% endblock %}

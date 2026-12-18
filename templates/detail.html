@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block content %}
+<p class="muted">Показатели каждого месяца выбранного периода.</p>
+<article>
+  <form method="get" action="{{ url_for('detail') }}" class="period-form">
+    <div><label for="start">Начало периода</label><input id="start" name="start" type="month" required value="{{ start }}"></div>
+    <div><label for="end">Конец периода</label><input id="end" name="end" type="month" required value="{{ end }}"></div>
+    <button class="primary" type="submit">Применить</button>
+  </form>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+</article>
+{% if details %}<p class="export-actions"><a class="export-link" href="{{ url_for('export_detail',start=start,end=end) }}">Экспорт детализации CSV</a><a class="export-link" href="{{ url_for('export_detail_xlsx',start=start,end=end) }}">Экспорт детализации Excel (.xlsx)</a></p>
+  <p class="muted">Месяцев с данными: {{ details|length - missing|length }} из {{ details|length }}.</p>
+  {% if missing %}
+    <p class="notice" role="status">Нет данных за месяцы: {{ missing|month_list }}. Отсутствующие записи не заменяются нулями. <a href="{{ url_for('data') }}">Добавить данные</a>.</p>
+  {% endif %}
+  <div class="detail-tabs" id="detail-tabs" hidden aria-label="Разделы детализации">
+    <button type="button" id="tab-kpi" aria-controls="panel-kpi">Основные KPI</button>
+    <button type="button" id="tab-volume" aria-controls="panel-volume">Заказы и клиенты</button>
+    <button type="button" id="tab-plan" aria-controls="panel-plan">План-факт</button>
+  </div>
+  <article class="detail-panel" id="panel-kpi">
+    <h2>Основные KPI</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Таблица основных KPI">
+      <table class="detail-table">
+        <thead><tr><th scope="col">Месяц</th><th scope="col">Выручка, ₽</th><th scope="col">Расходы, ₽</th><th scope="col">Прибыль, ₽</th><th scope="col">ROS, %</th><th scope="col">Средний чек, ₽</th></tr></thead>
+        <tbody>
+        {% for item in details %}
+          <tr data-month="{{ item.month[:7] }}">
+            <th scope="row">{{ item.month|month_label }}</th>
+            {% if item.complete %}
+              <td>{{ display(item.kpi.revenue, 'revenue') }}</td>
+              <td>{{ display(item.expenses, 'revenue') }}</td>
+              <td>{{ display(item.kpi.profit, 'profit') }}</td>
+              <td>{{ display(item.kpi.ros, 'ros') }}</td>
+              <td>{{ display(item.kpi.average_check, 'average_check') }}</td>
+            {% else %}
+              <td colspan="5" class="detail-missing">Нет данных</td>
+            {% endif %}
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="muted detail-note">ROS — рентабельность продаж. При нулевой выручке ROS не определена, при нуле заказов не определён средний чек.</p>
+  </article>
+  <article class="detail-panel" id="panel-volume">
+    <h2>Заказы и клиенты</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Таблица заказов и клиентов">
+      <table class="detail-table">
+        <thead><tr><th scope="col">Месяц</th><th scope="col">Количество заказов, шт.</th><th scope="col">Число клиентов, чел.</th></tr></thead>
+        <tbody>
+        {% for item in details %}
+          <tr data-month="{{ item.month[:7] }}">
+            <th scope="row">{{ item.month|month_label }}</th>
+            {% if item.complete %}
+              <td>{{ '{:,}'.format(item.orders).replace(',', ' ') }}</td>
+              <td>{{ '{:,}'.format(item.clients).replace(',', ' ') }}</td>
+            {% else %}
+              <td colspan="2" class="detail-missing">Нет данных</td>
+            {% endif %}
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="muted detail-note">Число клиентов показано только по месяцам: один клиент может встречаться в нескольких месяцах.</p>
+  </article>
+  <article class="detail-panel" id="panel-plan">
+    <h2>План-факт</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Таблица план-факт">
+      <table class="detail-table plan-detail">
+        <thead><tr><th scope="col">Месяц</th><th scope="col">Показатель</th><th scope="col">План, ₽</th><th scope="col">Факт, ₽</th><th scope="col">Отклонение, ₽</th><th scope="col">Выполнение, %</th></tr></thead>
+        {% for item in details %}
+        <tbody data-month="{{ item.month[:7] }}">
+          {% if item.complete %}
+            {% for key, label in [('revenue', 'Выручка'), ('profit', 'Прибыль')] %}
+              {% set plan = item.plans[key] %}
+              <tr>
+                {% if loop.first %}<th scope="rowgroup" rowspan="2">{{ item.month|month_label }}</th>{% endif %}
+                <th scope="row">{{ label }}</th>
+                <td>{{ display(plan.plan, key) }}</td>
+                <td>{{ display(plan.actual, key) }}</td>
+                <td>{{ display(plan.deviation, key, true) }}</td>
+                <td>{{ display(plan.percent, 'ros') }}</td>
+              </tr>
+            {% endfor %}
+          {% else %}
+            <tr><th scope="row">{{ item.month|month_label }}</th><td colspan="5" class="detail-missing">Нет данных</td></tr>
+          {% endif %}
+        </tbody>
+        {% endfor %}
+      </table>
+    </div>
+    <p class="muted detail-note">Отклонение = факт − план. Процент выполнения определяется только при положительном плане.</p>
+  </article>
+  <p><a href="{{ url_for('dashboard', start=start, end=end) }}">Перейти к обзору этого периода</a></p>
+  <script src="{{ url_for('static', filename='js/detail.js') }}" defer></script>
+{% endif %}
+{% endblock %}

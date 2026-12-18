@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<article><p>Удалить запись за {{ record.month|month_label }}? Это действие необратимо.</p><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="danger" name="confirm" value="yes">Подтвердить удаление</button> <a href="{{ url_for('data') }}">Отмена</a></form></article>{% endblock %}
