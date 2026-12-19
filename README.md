@@ -12,7 +12,7 @@
 
 ## Технологии
 
-- Python 3.12, Flask 3.1.2 — серверная часть.
+- Python 3.12 (и новее), Flask 3.1.2 — серверная часть.
 - SQLite — хранение данных.
 - HTML, CSS, JavaScript, Jinja — интерфейс.
 - Flask-WTF — защита CSRF; python-dotenv — конфигурация окружения.
