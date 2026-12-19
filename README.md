@@ -31,11 +31,11 @@
 3. Выполните по очереди:
 
 ```powershell
-py -3.12 --version
-py -3.12 -m venv .venv
+python --version
+python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip check
-.\.venv\Scripts\python.exe -c "import secrets; from pathlib import Path; p=Path('.env'); p.write_text('SECRET_KEY='+secrets.token_hex(32)+chr(10), encoding='utf-8') if not p.exists() else None"
+.\.venv\Scripts\python.exe -c "import secrets; from pathlib import Path; p=Path('.env'); p.write_text('SECRET_KEY=' + secrets.token_hex(32) + '\n', encoding='utf-8') if not p.exists() else None"
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
